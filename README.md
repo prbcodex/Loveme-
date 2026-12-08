@@ -1,24 +1,29 @@
 # Loveme ❤️
 
-A romantic, mobile-friendly ASCII heart experience.
+A romantic, mobile-friendly ASCII-heart experience.
 
-## Open locally
-Open `index.html` in a modern browser, or serve this folder with any static web server.
+## Java + HTML version
 
-## Music
-Add your chosen, licensed MP3 file at:
+The full Java + HTML project is in [`java-web/`](java-web/README.md). It contains the original Python animation renderer, Java 17 web server, responsive HTML page, and a GitHub Actions workflow that renders the MP4 and deploys the web page to GitHub Pages.
 
-`music/romantic.mp3`
+## Local setup
 
-The page starts audio after the visitor taps **Tap to open**, because mobile browsers (including iPhone Safari) require a user gesture before sound can play. The music button toggles playback.
+See [`java-web/README.md`](java-web/README.md) for the complete instructions. In short:
 
-## Original Python renderer
-The supplied project also includes `heart_ascii.py`, a Python/OpenCV renderer for exporting the procedural ASCII heart animation as a video. See the script header for usage and dependencies.
-
-## Requirements for Python renderer
 ```bash
-pip install -r requirements.txt
-python heart_ascii.py out.mp4
+cd java-web
+python -m pip install -r requirements.txt
+mkdir -p public/assets
+python heart_ascii.py public/assets/heart.mp4
+./run.sh
 ```
 
-The Python renderer requires FFmpeg and the DejaVu Sans Mono / Inter (or fallback DejaVu Sans Bold) fonts available on the system.
+Requires Python 3, FFmpeg, and JDK 17+. Open <http://localhost:8080> after starting the Java server.
+
+## GitHub Pages
+
+The workflow at [`.github/workflows/render-and-deploy.yml`](.github/workflows/render-and-deploy.yml) generates the 720 × 704, 60 FPS, 23.8-second MP4 from the unchanged Python source and deploys the HTML site. Before the first deployment, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+
+## Music
+
+No music track is bundled. Visitors can choose an audio file locally on the opening screen. The site waits for a tap before playback because mobile browsers require user interaction before sound can start.

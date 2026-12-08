@@ -1,0 +1,1 @@
+The exact MP4 is rendered from the original Python source at `../../heart_ascii.py` by the GitHub Actions workflow. For local runs, execute `python heart_ascii.py public/assets/heart.mp4` from the java-web folder.

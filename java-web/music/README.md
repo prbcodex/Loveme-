@@ -1,0 +1,1 @@
+No music is bundled. Visitors can select a music file locally on the opening screen. To bundle a track, use audio you own or have permission to use, place it at `public/assets/music.mp3`, then configure the audio element in `public/index.html`.
